@@ -38,6 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_profile'])) {
             $stmt->execute([$nama_lengkap, $user_id]);
         }
         $success = true;
+        $_SESSION['nama_lengkap'] = $nama_lengkap;
         // Refresh data
         $current_user = getUserInfo($user_id);
     }
@@ -316,6 +317,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_profile'])) {
             }
         }
     </style>
+    <link rel="stylesheet" href="modern-theme.css?v=2">
 </head>
 
 <body>

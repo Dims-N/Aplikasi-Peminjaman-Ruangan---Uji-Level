@@ -27,13 +27,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_booking'])) {
     $durasi_pinjam = $_POST['durasi_pinjam'] ?? '';
 
     // Validasi input
-    if (empty($ruangan_id) || empty($tanggal) || empty($waktu_mulai) || empty($durasi_pinjam)) {
-        $booking_error = 'Semua field harus diisi';
+    $durasi_int = (int)$durasi_pinjam;
+    if (empty($ruangan_id) || empty($tanggal) || empty($waktu_mulai) || $durasi_int <= 0) {
+        $booking_error = 'Semua field harus diisi dengan benar';
     } else {
         // Hitung waktu selesai
         $waktu_mulai_obj = new DateTime($waktu_mulai);
         $waktu_selesai_obj = clone $waktu_mulai_obj;
-        $waktu_selesai_obj->add(new DateInterval('PT' . $durasi_pinjam . 'H'));
+        $waktu_selesai_obj->add(new DateInterval('PT' . $durasi_int . 'H'));
         $waktu_selesai = $waktu_selesai_obj->format('H:i:s');
 
         // Cek konflik
@@ -289,6 +290,7 @@ if (isset($_GET['booking_success']) && $_GET['booking_success'] == 1) {
         }
     }
     </style>
+    <link rel="stylesheet" href="modern-theme.css?v=2">
 </head>
 
 <body>

@@ -7,13 +7,13 @@ if (isAdmin()) {
 }
 $user_id = $_SESSION['user_id'];
 $current_user = getUserInfo($user_id);
-// Ambil peminjaman yang bisa diajukan pengembalian (approved & belum ada pengembalian)
+// Ambil peminjaman yang bisa diajukan pengembalian (approved & belum ada pengembalian aktif/disetujui)
 $stmt = $pdo->prepare("
     SELECT pr.*, r.nama_ruangan, r.lokasi, r.kapasitas, r.deskripsi, r.foto
     FROM peminjaman_ruangan pr
     JOIN ruangan r ON pr.ruangan_id = r.ruangan_id
     WHERE pr.user_id = ? AND pr.status = 'approved' AND pr.peminjaman_id NOT IN (
-        SELECT peminjaman_id FROM pengembalian_ruangan
+        SELECT peminjaman_id FROM pengembalian_ruangan WHERE status IN ('pending', 'approved')
     )
     ORDER BY pr.tanggal DESC, pr.waktu_mulai DESC
 ");
@@ -32,8 +32,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['ajukan_pengembalian']
     if ($stmt->fetchColumn() == 0) {
         $return_error = 'Data peminjaman tidak valid.';
     } else {
-        // Cek sudah pernah diajukan?
-        $stmt = $pdo->prepare("SELECT COUNT(*) FROM pengembalian_ruangan WHERE peminjaman_id = ?");
+        // Cek sudah pernah diajukan & masih aktif/disetujui?
+        $stmt = $pdo->prepare("SELECT COUNT(*) FROM pengembalian_ruangan WHERE peminjaman_id = ? AND status IN ('pending', 'approved')");
         $stmt->execute([$peminjaman_id]);
         if ($stmt->fetchColumn() > 0) {
             $return_error = 'Pengembalian sudah diajukan.';
@@ -285,6 +285,7 @@ $return_history = $stmt->fetchAll();
             }
         }
     </style>
+    <link rel="stylesheet" href="modern-theme.css?v=2">
 </head>
 
 <body>

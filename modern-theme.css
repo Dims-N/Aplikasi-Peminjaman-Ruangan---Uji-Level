@@ -1,0 +1,599 @@
+/* ============================================================================
+   ROOMBOOK 2.0 — MODERN MINIMALIST SAAS UI OVERHAUL
+   Cal.com / Linear Light inspired clean workspace design
+   ============================================================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap");
+
+:root {
+  --rb-primary: #4f46e5;
+  --rb-primary-hover: #4338ca;
+  --rb-primary-soft: #eef2ff;
+  --rb-primary-border: #c7d2fe;
+
+  --rb-canvas: #f8fafc;
+  --rb-surface: #ffffff;
+  --rb-subtle: #f1f5f9;
+  --rb-border: #e2e8f0;
+  --rb-border-strong: #cbd5e1;
+
+  --rb-ink: #0f172a;
+  --rb-ink-muted: #64748b;
+  --rb-ink-faint: #94a3b8;
+
+  --rb-sidebar: #0b1120;
+  --rb-sidebar-surface: rgba(255, 255, 255, 0.04);
+  --rb-sidebar-border: rgba(255, 255, 255, 0.07);
+
+  --rb-radius-sm: 10px;
+  --rb-radius-md: 14px;
+  --rb-radius-lg: 18px;
+
+  --rb-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --rb-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.04), 0 10px 28px -14px rgba(15, 23, 42, 0.09);
+  --rb-shadow-md: 0 14px 36px -12px rgba(15, 23, 42, 0.14);
+  --rb-shadow-lg: 0 28px 64px -16px rgba(15, 23, 42, 0.25);
+
+  --rb-font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --rb-font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+body {
+  font-family: var(--rb-font-sans) !important;
+  background-color: var(--rb-canvas) !important;
+  color: var(--rb-ink) !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+.card-value,
+.room-card-title,
+.booking-card-title,
+.return-card-title {
+  font-family: var(--rb-font-display) !important;
+  letter-spacing: -0.025em;
+}
+
+/* ============================================================================
+   SIDEBAR — SLEEK DEEP SLATE WITH INDIGO ACCENT
+   ============================================================================ */
+.sidebar {
+  background: var(--rb-sidebar) !important;
+  border-right: 1px solid var(--rb-sidebar-border);
+  box-shadow: 4px 0 24px rgba(2, 6, 23, 0.12);
+}
+
+.sidebar-header {
+  padding: 1.25rem 1.15rem !important;
+  border-bottom: 1px solid var(--rb-sidebar-border) !important;
+}
+
+.sidebar .logo {
+  width: 2.4rem !important;
+  height: 2.4rem !important;
+  border-radius: 12px !important;
+  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%) !important;
+  box-shadow: 0 6px 18px -4px rgba(99, 102, 241, 0.55);
+}
+
+.sidebar .logo-text h1 {
+  font-size: 1.05rem !important;
+  font-weight: 700 !important;
+  color: #f8fafc !important;
+}
+
+.sidebar .logo-text p {
+  font-size: 0.72rem !important;
+  color: #94a3b8 !important;
+  opacity: 1 !important;
+}
+
+.sidebar .user-info {
+  margin: 0.85rem 0.9rem 0.25rem;
+  padding: 0.75rem 0.85rem !important;
+  border-radius: 12px;
+  background: var(--rb-sidebar-surface);
+  border: 1px solid var(--rb-sidebar-border) !important;
+}
+
+.sidebar .user-avatar {
+  width: 2.25rem !important;
+  height: 2.25rem !important;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.25), rgba(139, 92, 246, 0.25)) !important;
+  border: 1px solid rgba(129, 140, 248, 0.35);
+  color: #c7d2fe !important;
+}
+
+.sidebar .user-name {
+  color: #f8fafc !important;
+  font-weight: 600 !important;
+  font-size: 0.85rem !important;
+}
+
+.sidebar .user-role {
+  color: #94a3b8 !important;
+  font-size: 0.72rem !important;
+  text-transform: capitalize;
+  opacity: 1 !important;
+}
+
+.sidebar-nav {
+  padding: 0.85rem 0.9rem !important;
+}
+
+.sidebar-nav ul {
+  gap: 0.3rem !important;
+}
+
+.sidebar-nav a {
+  padding: 0.68rem 0.85rem !important;
+  border-radius: 11px !important;
+  font-size: 0.865rem !important;
+  font-weight: 500 !important;
+  color: #94a3b8 !important;
+  transition: all 0.18s ease !important;
+}
+
+.sidebar-nav a i {
+  font-size: 1rem !important;
+  width: 1.35rem !important;
+  margin-right: 0.65rem !important;
+  color: #64748b;
+  transition: color 0.18s ease;
+}
+
+.sidebar-nav a:hover {
+  background: rgba(255, 255, 255, 0.05) !important;
+  color: #f8fafc !important;
+}
+
+.sidebar-nav a:hover i {
+  color: #a5b4fc;
+}
+
+.sidebar-nav a.active {
+  background: rgba(99, 102, 241, 0.16) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  box-shadow: inset 0 0 0 1px rgba(129, 140, 248, 0.22);
+}
+
+.sidebar-nav a.active i {
+  color: #818cf8 !important;
+}
+
+.sidebar-footer {
+  padding: 0.9rem !important;
+  border-top: 1px solid var(--rb-sidebar-border) !important;
+}
+
+.logout-button {
+  padding: 0.68rem 0.85rem !important;
+  border-radius: 11px !important;
+  color: #fda4af !important;
+  font-weight: 500 !important;
+}
+
+.logout-button:hover {
+  background: rgba(244, 63, 94, 0.12) !important;
+  color: #fb7185 !important;
+}
+
+/* Fix bug: sembunyikan tombol hamburger di desktop! */
+@media (min-width: 901px) {
+  .mobile-menu-button {
+    display: none !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .mobile-menu-button {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 11px !important;
+    background: var(--rb-sidebar) !important;
+    color: #fff !important;
+    box-shadow: var(--rb-shadow-md) !important;
+  }
+}
+
+/* ============================================================================
+   MAIN CONTENT & HEADERS
+   ============================================================================ */
+.main-content {
+  padding: 2rem 2.25rem !important;
+  min-height: 100vh;
+}
+
+.dashboard-header {
+  margin-bottom: 1.75rem !important;
+}
+
+.dashboard-header h1 {
+  font-size: 1.65rem !important;
+  font-weight: 800 !important;
+  color: var(--rb-ink) !important;
+}
+
+.dashboard-header p {
+  margin-top: 0.25rem;
+  font-size: 0.9rem !important;
+  color: var(--rb-ink-muted) !important;
+}
+
+/* ============================================================================
+   SUMMARY KPI CARDS (CLEAN PASTEL ICON BADGES, NO HARSH SOLID BOXES)
+   ============================================================================ */
+.summary-cards {
+  gap: 1.15rem !important;
+  margin-bottom: 1.75rem !important;
+}
+
+.card,
+.recent-bookings,
+.my-bookings,
+.booking-form,
+.booking-status,
+.profile-container,
+.table-container {
+  background: var(--rb-surface) !important;
+  border: 1px solid var(--rb-border) !important;
+  border-radius: var(--rb-radius-lg) !important;
+  box-shadow: var(--rb-shadow-sm) !important;
+}
+
+.summary-cards .card {
+  padding: 1.35rem 1.4rem !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease !important;
+}
+
+.summary-cards .card:hover {
+  transform: translateY(-2px);
+  border-color: var(--rb-border-strong) !important;
+  box-shadow: var(--rb-shadow-md) !important;
+}
+
+.card-title {
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+  color: var(--rb-ink-muted) !important;
+}
+
+.card-value {
+  font-size: 1.75rem !important;
+  font-weight: 800 !important;
+  color: var(--rb-ink) !important;
+  font-variant-numeric: tabular-nums;
+  margin-top: 0.35rem !important;
+}
+
+.card-icon {
+  width: 2.75rem !important;
+  height: 2.75rem !important;
+  border-radius: 12px !important;
+}
+
+.card-icon.blue {
+  background: #eef2ff !important;
+  color: #4f46e5 !important;
+}
+
+.card-icon.green {
+  background: #ecfdf5 !important;
+  color: #059669 !important;
+}
+
+.card-icon.yellow {
+  background: #fffbeb !important;
+  color: #d97706 !important;
+}
+
+.card-icon.red {
+  background: #fef2f2 !important;
+  color: #dc2626 !important;
+}
+
+.card-icon.purple {
+  background: #f5f3ff !important;
+  color: #7c3aed !important;
+}
+
+/* ============================================================================
+   SECTION HEADERS, TABLES & STATUS BADGES (INCLUDING RETURNED!)
+   ============================================================================ */
+.section-header {
+  padding: 1.25rem 1.5rem !important;
+  border-bottom: 1px solid var(--rb-border) !important;
+}
+
+.section-title h2 {
+  font-size: 1.05rem !important;
+  font-weight: 700 !important;
+  color: var(--rb-ink) !important;
+}
+
+.section-title i {
+  color: var(--rb-primary) !important;
+}
+
+.table-container {
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+table thead,
+table th {
+  background: #f8fafc !important;
+  color: var(--rb-ink-muted) !important;
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+}
+
+table td {
+  font-size: 0.865rem !important;
+  color: var(--rb-ink) !important;
+  border-top: 1px solid #f1f5f9 !important;
+}
+
+table tbody tr:hover {
+  background-color: #f8fafc !important;
+}
+
+/* Unified Pill Status Badges */
+.status-badge,
+.badge {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 5px;
+  padding: 0.28rem 0.72rem !important;
+  border-radius: 999px !important;
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+  line-height: 1.2;
+}
+
+.status-badge.approved,
+.badge.approved {
+  background: #ecfdf5 !important;
+  color: #047857 !important;
+}
+
+.status-badge.pending,
+.badge.pending {
+  background: #fffbeb !important;
+  color: #b45309 !important;
+}
+
+.status-badge.rejected,
+.badge.rejected {
+  background: #fef2f2 !important;
+  color: #dc2626 !important;
+}
+
+.status-badge.returned,
+.badge.returned,
+.status-badge:not(.approved):not(.pending):not(.rejected):not(.cancelled),
+.badge:not(.approved):not(.pending):not(.rejected):not(.cancelled) {
+  background: #eef2ff !important;
+  color: #4338ca !important;
+}
+
+.status-badge.cancelled,
+.badge.cancelled {
+  background: #f1f5f9 !important;
+  color: #64748b !important;
+}
+
+/* ============================================================================
+   ROOM CARDS, BOOKING CARDS & RETURN CARDS (FIX IMAGE OVERFLOW & STRETCH!)
+   ============================================================================ */
+.room-cards,
+.booking-cards,
+.return-cards {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)) !important;
+  gap: 1.5rem !important;
+  margin-top: 1.5rem !important;
+}
+
+.room-card,
+.booking-card,
+.return-card {
+  background: var(--rb-surface) !important;
+  border: 1px solid var(--rb-border) !important;
+  border-radius: var(--rb-radius-lg) !important;
+  box-shadow: var(--rb-shadow-sm) !important;
+  overflow: hidden !important;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease !important;
+}
+
+.room-card:hover,
+.booking-card:hover,
+.return-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--rb-primary-border) !important;
+  box-shadow: var(--rb-shadow-md) !important;
+}
+
+.room-card-image,
+.booking-card-image,
+.return-card-image {
+  height: 190px !important;
+  width: 100% !important;
+  overflow: hidden !important;
+  background: var(--rb-subtle) !important;
+}
+
+.room-card-image img,
+.booking-card-image img,
+.return-card-image img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  border-radius: 0 !important;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.room-card:hover .room-card-image img,
+.booking-card:hover .booking-card-image img,
+.return-card:hover .return-card-image img {
+  transform: scale(1.05);
+}
+
+.room-card-content,
+.booking-card-content,
+.return-card-content {
+  padding: 1.35rem 1.4rem !important;
+}
+
+.room-card-title,
+.booking-card-title,
+.return-card-title {
+  font-size: 1.1rem !important;
+  font-weight: 700 !important;
+  color: var(--rb-ink) !important;
+  margin-top: 0 !important;
+  margin-bottom: 0.45rem !important;
+}
+
+.room-card-meta,
+.booking-card-meta,
+.return-card-meta {
+  font-size: 0.83rem !important;
+  color: var(--rb-ink-muted) !important;
+  margin-bottom: 0.35rem !important;
+}
+
+.room-card-desc,
+.booking-card-desc,
+.return-card-desc {
+  font-size: 0.875rem !important;
+  color: #475569 !important;
+  line-height: 1.6;
+  margin-top: 0.5rem;
+  margin-bottom: 1.1rem !important;
+}
+
+/* ============================================================================
+   FORMS, INPUTS, BUTTONS & MODALS
+   ============================================================================ */
+.form-group input,
+.form-group select,
+.form-group textarea,
+.search-container input {
+  border: 1px solid var(--rb-border-strong) !important;
+  border-radius: var(--rb-radius-sm) !important;
+  background: #ffffff !important;
+  color: var(--rb-ink) !important;
+  font-family: var(--rb-font-sans) !important;
+  font-size: 0.875rem !important;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus,
+.search-container input:focus {
+  border-color: var(--rb-primary) !important;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14) !important;
+  outline: none !important;
+}
+
+.form-group input[readonly],
+.form-group input[disabled] {
+  background: #f8fafc !important;
+  color: var(--rb-ink-muted) !important;
+}
+
+.submit-btn,
+.btn-pinjam,
+.btn-return,
+.login-btn,
+.btn-primary {
+  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: var(--rb-radius-sm) !important;
+  font-weight: 600 !important;
+  box-shadow: 0 6px 18px -4px rgba(79, 70, 229, 0.45);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease !important;
+}
+
+.submit-btn:hover,
+.btn-pinjam:hover,
+.btn-return:hover,
+.login-btn:hover,
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px -4px rgba(79, 70, 229, 0.55);
+  filter: brightness(1.05);
+}
+
+.modal {
+  background: rgba(15, 23, 42, 0.52) !important;
+  backdrop-filter: blur(5px);
+}
+
+.modal-content {
+  border-radius: var(--rb-radius-lg) !important;
+  border: 1px solid var(--rb-border) !important;
+  box-shadow: var(--rb-shadow-lg) !important;
+}
+
+/* ============================================================================
+   PROFILE PAGE POLISH
+   ============================================================================ */
+.profile-container {
+  max-width: 580px !important;
+  padding: 2.25rem !important;
+}
+
+.profile-avatar {
+  background: var(--rb-primary-soft) !important;
+  color: var(--rb-primary) !important;
+  border: 1px solid var(--rb-primary-border);
+}
+
+.profile-summary-card {
+  background: #f8fafc !important;
+  border: 1px solid var(--rb-border);
+  border-radius: 12px !important;
+}
+
+/* ============================================================================
+   LOGIN PAGE — MODERN DARK-INDIGO MESH + CRISP FLOATING CARD
+   ============================================================================ */
+body.login-page {
+  background: radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.25), transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.22), transparent 45%),
+    #0b1120 !important;
+}
+
+.login-card {
+  border-radius: 22px !important;
+  padding: 2.5rem 2.25rem !important;
+  box-shadow: 0 28px 70px rgba(2, 6, 23, 0.55) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.login-header .logo {
+  width: 3.5rem !important;
+  height: 3.5rem !important;
+  border-radius: 14px !important;
+  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%) !important;
+  box-shadow: 0 10px 26px -4px rgba(99, 102, 241, 0.55);
+}
+
+.login-header h1 {
+  font-size: 1.6rem !important;
+  font-weight: 800 !important;
+}

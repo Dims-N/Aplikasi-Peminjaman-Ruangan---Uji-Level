@@ -29,22 +29,22 @@ if (strtotime($end_date) < strtotime($start_date)) {
     $end_date = $temp;
 }
 
-// Build query conditions
-$conditions = ["tanggal BETWEEN ? AND ?"];
+// Build query conditions (prefixed with pr. to prevent ambiguous column errors in JOIN queries)
+$conditions = ["pr.tanggal BETWEEN ? AND ?"];
 $params = [$start_date, $end_date];
 
 if ($status !== 'all') {
-    $conditions[] = "status = ?";
+    $conditions[] = "pr.status = ?";
     $params[] = $status;
 }
 
 if (!empty($ruangan_id)) {
-    $conditions[] = "ruangan_id = ?";
+    $conditions[] = "pr.ruangan_id = ?";
     $params[] = $ruangan_id;
 }
 
 if (!empty($user_id)) {
-    $conditions[] = "user_id = ?";
+    $conditions[] = "pr.user_id = ?";
     $params[] = $user_id;
 }
 
@@ -62,12 +62,12 @@ $stats = [
 ];
 
 // Total bookings
-$stmt = $pdo->prepare("SELECT COUNT(*) as count FROM peminjaman_ruangan WHERE $where_clause");
+$stmt = $pdo->prepare("SELECT COUNT(*) as count FROM peminjaman_ruangan pr WHERE $where_clause");
 $stmt->execute($params);
 $stats['total'] = $stmt->fetch()['count'];
 
 // Bookings by status
-$stmt = $pdo->prepare("SELECT status, COUNT(*) as count FROM peminjaman_ruangan WHERE $where_clause GROUP BY status");
+$stmt = $pdo->prepare("SELECT pr.status, COUNT(*) as count FROM peminjaman_ruangan pr WHERE $where_clause GROUP BY pr.status");
 $stmt->execute($params);
 $status_counts = $stmt->fetchAll();
 
@@ -76,17 +76,17 @@ foreach ($status_counts as $count) {
 }
 
 // Number of unique rooms used
-$stmt = $pdo->prepare("SELECT COUNT(DISTINCT ruangan_id) as count FROM peminjaman_ruangan WHERE $where_clause");
+$stmt = $pdo->prepare("SELECT COUNT(DISTINCT pr.ruangan_id) as count FROM peminjaman_ruangan pr WHERE $where_clause");
 $stmt->execute($params);
 $stats['rooms_used'] = $stmt->fetch()['count'];
 
 // Number of unique users
-$stmt = $pdo->prepare("SELECT COUNT(DISTINCT user_id) as count FROM peminjaman_ruangan WHERE $where_clause");
+$stmt = $pdo->prepare("SELECT COUNT(DISTINCT pr.user_id) as count FROM peminjaman_ruangan pr WHERE $where_clause");
 $stmt->execute($params);
 $stats['users'] = $stmt->fetch()['count'];
 
 // Total hours booked
-$stmt = $pdo->prepare("SELECT SUM(durasi_pinjam) as total_hours FROM peminjaman_ruangan WHERE $where_clause");
+$stmt = $pdo->prepare("SELECT SUM(pr.durasi_pinjam) as total_hours FROM peminjaman_ruangan pr WHERE $where_clause");
 $stmt->execute($params);
 $result = $stmt->fetch();
 $stats['hours_booked'] = $result['total_hours'] ? $result['total_hours'] : 0;
@@ -654,6 +654,7 @@ foreach ($bookings_by_day as $day_data) {
         }
     }
     </style>
+    <link rel="stylesheet" href="modern-theme.css?v=2">
 </head>
 
 <body>

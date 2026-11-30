@@ -90,210 +90,173 @@ function statusBadge($status)
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-    .table-container {
-        margin-top: 2.5rem;
-        background: #fff;
-        border-radius: 16px;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-        padding: 2rem;
-    }
-
-    table {
-        width: 100%;
-        border-collapse: collapse;
-    }
-
-    th,
-    td {
-        padding: 0.8rem 1rem;
-        text-align: left;
-    }
-
-    th {
-        background: #f4f6fa;
-        font-weight: 600;
-    }
-
-    tr:not(:last-child) {
-        border-bottom: 1px solid #e5e7eb;
-    }
-
-    .badge {
-        display: inline-block;
-        padding: 0.25em 0.8em;
-        border-radius: 8px;
-        font-size: 0.95em;
-        font-weight: 600;
-    }
-
-    .badge.approved {
-        background: #d1fae5;
-        color: #059669;
-    }
-
-    .badge.pending {
-        background: #fef9c3;
-        color: #b45309;
-    }
-
-    .badge.rejected {
-        background: #fee2e2;
-        color: #dc2626;
-    }
-
-    .aksi-btn {
-        border: none;
-        border-radius: 8px;
-        padding: 0.4rem 1.2rem;
-        font-size: 0.97rem;
-        font-weight: 500;
-        cursor: pointer;
-        margin-right: 0.5rem;
-    }
-
-    .aksi-approve {
-        background: #4ade80;
-        color: #065f46;
-    }
-
-    .aksi-approve:hover {
-        background: #22c55e;
-    }
-
-    .aksi-reject {
-        background: #f87171;
-        color: #fff;
-    }
-
-    .aksi-reject:hover {
-        background: #dc2626;
-    }
-
-    .aksi-form {
-        display: inline;
-    }
-
-    .alasan-penolakan {
-        width: 180px;
-        padding: 0.3rem 0.7rem;
-        border-radius: 6px;
-        border: 1px solid #d1d5db;
-        font-size: 0.97rem;
-    }
-
-    .success-message,
-    .error-message {
-        margin-bottom: 1.2rem;
-        padding: 0.7rem 1rem;
-        border-radius: 8px;
-        font-size: 1rem;
-        display: flex;
-        align-items: center;
-        gap: 0.7rem;
-    }
-
-    .success-message {
-        background: #d1fae5;
-        color: #059669;
-    }
-
-    .error-message {
-        background: #fee2e2;
-        color: #dc2626;
-    }
-
-    .filter-bar {
-        display: flex;
-        gap: 1rem;
-        align-items: center;
-        margin-bottom: 1.5rem;
-    }
-
-    .filter-bar select,
-    .filter-bar input {
-        padding: 0.5rem 1rem;
-        border-radius: 8px;
-        border: 1px solid #d1d5db;
-        font-size: 1rem;
-    }
-
-    .filter-bar button {
-        background: #2563eb;
-        color: #fff;
-        border: none;
-        border-radius: 8px;
-        padding: 0.5rem 1.3rem;
-        font-size: 1rem;
-        font-weight: 500;
-        cursor: pointer;
-    }
-
-    .filter-bar button:hover {
-        background: #1d4ed8;
-    }
-
-    .logo {
-        background: #2563eb;
-        width: 48px;
-        height: 48px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 8px;
-    }
-
-    .page-fade-in {
-        opacity: 0;
-        transform: translateY(20px);
-        animation: fadeInPage 0.6s cubic-bezier(.4, 0, .2, 1) forwards;
-    }
-
-    @keyframes fadeInPage {
-        to {
-            opacity: 1;
-            transform: none;
+        .table-container {
+            margin-top: 2.5rem;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            padding: 2rem;
         }
-    }
 
-    .mobile-menu-button {
-        display: block;
-        position: fixed;
-        top: 1rem;
-        left: 1rem;
-        z-index: 1100;
-        background: #1e293b;
-        color: #fff;
-        border: none;
-        border-radius: 50%;
-        padding: 0.6rem 0.7rem;
-        font-size: 1.3rem;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-        transition: background 0.2s;
-    }
-
-    .mobile-menu-button:active,
-    .mobile-menu-button:focus {
-        background: #2563eb;
-        color: #fff;
-    }
-
-    .sidebar {
-        background: #111827;
-        color: #fff;
-    }
-
-    @media (max-width: 900px) {
-        .dashboard-header h1 {
-            margin-left: 3.2rem;
+        table {
+            width: 100%;
+            border-collapse: collapse;
         }
-    }
 
-    @media (min-width: 900px) {
-        .mobile-menu-button {
-            display: none !important;
+        th,
+        td {
+            padding: 0.8rem 1rem;
+            text-align: left;
         }
-    }
+
+        th {
+            background: #f4f6fa;
+            font-weight: 600;
+        }
+
+        tr:not(:last-child) {
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25em 0.8em;
+            border-radius: 8px;
+            font-size: 0.95em;
+            font-weight: 600;
+        }
+
+        .badge.approved {
+            background: #d1fae5;
+            color: #059669;
+        }
+
+        .badge.pending {
+            background: #fef9c3;
+            color: #b45309;
+        }
+
+        .badge.rejected {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .aksi-btn {
+            border: none;
+            border-radius: 8px;
+            padding: 0.4rem 1.2rem;
+            font-size: 0.97rem;
+            font-weight: 500;
+            cursor: pointer;
+            margin-right: 0.5rem;
+        }
+
+        .aksi-approve {
+            background: #4ade80;
+            color: #065f46;
+        }
+
+        .aksi-approve:hover {
+            background: #22c55e;
+        }
+
+        .aksi-reject {
+            background: #f87171;
+            color: #fff;
+        }
+
+        .aksi-reject:hover {
+            background: #dc2626;
+        }
+
+        .aksi-form {
+            display: inline;
+        }
+
+        .alasan-penolakan {
+            width: 180px;
+            padding: 0.3rem 0.7rem;
+            border-radius: 6px;
+            border: 1px solid #d1d5db;
+            font-size: 0.97rem;
+        }
+
+        .success-message,
+        .error-message {
+            margin-bottom: 1.2rem;
+            padding: 0.7rem 1rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        .success-message {
+            background: #d1fae5;
+            color: #059669;
+        }
+
+        .error-message {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .filter-bar {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .filter-bar select,
+        .filter-bar input {
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            border: 1px solid #d1d5db;
+            font-size: 1rem;
+        }
+
+        .filter-bar button {
+            background: #2563eb;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 0.5rem 1.3rem;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .filter-bar button:hover {
+            background: #1d4ed8;
+        }
+
+        .logo {
+            background: #2563eb;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0;
+            /* Biar kotak */
+        }
+
+        .page-fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInPage 0.6s cubic-bezier(.4, 0, .2, 1) forwards;
+        }
+
+        @keyframes fadeInPage {
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
     </style>
+    <link rel="stylesheet" href="modern-theme.css?v=2">
 </head>
 
 <body>
@@ -367,6 +330,12 @@ function statusBadge($status)
                         <span>Laporan</span>
                     </a>
                 </li>
+                <li>
+                    <a href="settings.php">
+                        <i class="fas fa-cog"></i>
+                        <span>Pengaturan</span>
+                    </a>
+                </li>
             </ul>
         </nav>
 
@@ -396,11 +365,11 @@ function statusBadge($status)
         </form>
         <div class="table-container">
             <?php if ($action_success): ?>
-            <div class="success-message"><i class="fas fa-check-circle"></i> Pengembalian berhasil diproses.</div>
+                <div class="success-message"><i class="fas fa-check-circle"></i> Pengembalian berhasil diproses.</div>
             <?php endif; ?>
             <?php if ($action_error): ?>
-            <div class="error-message"><i class="fas fa-exclamation-circle"></i>
-                <?php echo htmlspecialchars($action_error); ?></div>
+                <div class="error-message"><i class="fas fa-exclamation-circle"></i>
+                    <?php echo htmlspecialchars($action_error); ?></div>
             <?php endif; ?>
             <table>
                 <thead>
@@ -417,47 +386,47 @@ function statusBadge($status)
                 </thead>
                 <tbody>
                     <?php if (count($returns) > 0): ?>
-                    <?php foreach ($returns as $ret): ?>
-                    <tr>
-                        <td>B<?php echo str_pad($ret['peminjaman_id'], 3, '0', STR_PAD_LEFT); ?></td>
-                        <td><?php echo htmlspecialchars($ret['nama_lengkap']); ?></td>
-                        <td><?php echo htmlspecialchars($ret['nama_ruangan']); ?></td>
-                        <td><?php echo formatDate($ret['tanggal']); ?></td>
-                        <td><?php echo formatDate($ret['tanggal_pengembalian']); ?></td>
-                        <td><?php echo formatTime($ret['waktu_pengembalian']); ?></td>
-                        <td><?php echo statusBadge($ret['status']);
+                        <?php foreach ($returns as $ret): ?>
+                            <tr>
+                                <td>B<?php echo str_pad($ret['peminjaman_id'], 3, '0', STR_PAD_LEFT); ?></td>
+                                <td><?php echo htmlspecialchars($ret['nama_lengkap']); ?></td>
+                                <td><?php echo htmlspecialchars($ret['nama_ruangan']); ?></td>
+                                <td><?php echo formatDate($ret['tanggal']); ?></td>
+                                <td><?php echo formatDate($ret['tanggal_pengembalian']); ?></td>
+                                <td><?php echo formatTime($ret['waktu_pengembalian']); ?></td>
+                                <td><?php echo statusBadge($ret['status']);
                                     if ($ret['status'] === 'rejected' && $ret['alasan_penolakan']) {
                                         echo '<br><span style="color:#dc2626;font-size:0.97rem;">Alasan: ' . htmlspecialchars($ret['alasan_penolakan']) . '</span>';
                                     }
                                     ?></td>
-                        <td>
-                            <?php if ($ret['status'] === 'pending'): ?>
-                            <form method="POST" class="aksi-form" style="display:inline;">
-                                <input type="hidden" name="pengembalian_id"
-                                    value="<?php echo $ret['pengembalian_id']; ?>">
-                                <input type="hidden" name="proses_pengembalian" value="1">
-                                <button type="submit" name="aksi" value="approved"
-                                    class="aksi-btn aksi-approve">Setujui</button>
-                            </form>
-                            <form method="POST" class="aksi-form" style="display:inline;">
-                                <input type="hidden" name="pengembalian_id"
-                                    value="<?php echo $ret['pengembalian_id']; ?>">
-                                <input type="hidden" name="proses_pengembalian" value="1">
-                                <input type="text" name="alasan_penolakan" class="alasan-penolakan"
-                                    placeholder="Alasan penolakan" required>
-                                <button type="submit" name="aksi" value="rejected"
-                                    class="aksi-btn aksi-reject">Tolak</button>
-                            </form>
-                            <?php else: ?>
-                            -
-                            <?php endif; ?>
-                        </td>
-                    </tr>
-                    <?php endforeach; ?>
+                                <td>
+                                    <?php if ($ret['status'] === 'pending'): ?>
+                                        <form method="POST" class="aksi-form" style="display:inline;">
+                                            <input type="hidden" name="pengembalian_id"
+                                                value="<?php echo $ret['pengembalian_id']; ?>">
+                                            <input type="hidden" name="proses_pengembalian" value="1">
+                                            <button type="submit" name="aksi" value="approved"
+                                                class="aksi-btn aksi-approve">Setujui</button>
+                                        </form>
+                                        <form method="POST" class="aksi-form" style="display:inline;">
+                                            <input type="hidden" name="pengembalian_id"
+                                                value="<?php echo $ret['pengembalian_id']; ?>">
+                                            <input type="hidden" name="proses_pengembalian" value="1">
+                                            <input type="text" name="alasan_penolakan" class="alasan-penolakan"
+                                                placeholder="Alasan penolakan" required>
+                                            <button type="submit" name="aksi" value="rejected"
+                                                class="aksi-btn aksi-reject">Tolak</button>
+                                        </form>
+                                    <?php else: ?>
+                                        -
+                                    <?php endif; ?>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
                     <?php else: ?>
-                    <tr>
-                        <td colspan="8" style="text-align:center;color:#888;">Tidak ada data pengembalian.</td>
-                    </tr>
+                        <tr>
+                            <td colspan="8" style="text-align:center;color:#888;">Tidak ada data pengembalian.</td>
+                        </tr>
                     <?php endif; ?>
                 </tbody>
             </table>
@@ -465,9 +434,9 @@ function statusBadge($status)
     </main>
     <script src="script.js"></script>
     <script>
-    window.addEventListener('DOMContentLoaded', function() {
-        document.getElementById('main-content').classList.add('page-fade-in');
-    });
+        window.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('main-content').classList.add('page-fade-in');
+        });
     </script>
 </body>
 

@@ -55,22 +55,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_booking'])) {
     $durasi_pinjam = $_POST['durasi_pinjam'] ?? '';
 
     // Validate inputs
-    if (empty($ruangan_id) || empty($tanggal) || empty($waktu_mulai) || empty($durasi_pinjam)) {
-        $booking_error = 'Semua field harus diisi';
+    $durasi_int = (int)$durasi_pinjam;
+    if (empty($ruangan_id) || empty($tanggal) || empty($waktu_mulai) || $durasi_int <= 0) {
+        $booking_error = 'Semua field harus diisi dengan benar';
     } else {
         // Calculate end time
         $waktu_mulai_obj = new DateTime($waktu_mulai);
         $waktu_selesai_obj = clone $waktu_mulai_obj;
-        $waktu_selesai_obj->add(new DateInterval('PT' . $durasi_pinjam . 'H'));
+        $waktu_selesai_obj->add(new DateInterval('PT' . $durasi_int . 'H'));
         $waktu_selesai = $waktu_selesai_obj->format('H:i:s');
 
-        // Check for conflicts
+        // Check for conflicts (both pending & approved to prevent double-booking)
         $stmt = $pdo->prepare("
             SELECT COUNT(*) as conflict_count 
             FROM peminjaman_ruangan 
             WHERE ruangan_id = ? 
             AND tanggal = ? 
-            AND status = 'approved'
+            AND status IN ('pending', 'approved')
             AND (
                 (waktu_mulai <= ? AND waktu_selesai > ?) OR
                 (waktu_mulai < ? AND waktu_selesai >= ?) OR
@@ -271,6 +272,7 @@ if (isset($_GET['booking_success']) && $_GET['booking_success'] == 1) {
             }
         }
     </style>
+    <link rel="stylesheet" href="modern-theme.css?v=2">
 </head>
 
 <body>

@@ -712,6 +712,7 @@ $rooms = $stmt->fetchAll();
         }
     }
     </style>
+    <link rel="stylesheet" href="modern-theme.css?v=2">
 </head>
 
 <body>
