@@ -330,12 +330,6 @@ function statusBadge($status)
                         <span>Laporan</span>
                     </a>
                 </li>
-                <li>
-                    <a href="settings.php">
-                        <i class="fas fa-cog"></i>
-                        <span>Pengaturan</span>
-                    </a>
-                </li>
             </ul>
         </nav>
 

@@ -200,8 +200,8 @@ if (isset($_GET['export']) && $_GET['export'] === 'csv') {
 
 // Get bookings by day of week
 $stmt = $pdo->prepare("
-    SELECT DAYOFWEEK(tanggal) as day_num, COUNT(*) as count 
-    FROM peminjaman_ruangan 
+    SELECT DAYOFWEEK(pr.tanggal) as day_num, COUNT(*) as count 
+    FROM peminjaman_ruangan pr
     WHERE $where_clause
     GROUP BY day_num 
     ORDER BY day_num
